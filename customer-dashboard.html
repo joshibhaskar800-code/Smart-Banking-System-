@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="SmartBank Customer Dashboard">
+
+    <title>SmartBank | Customer Dashboard</title>
+
+
+    <!-- GOOGLE FONT -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family: "Inter", sans-serif;
+
+            background: #f4f7fb;
+
+            color: #172033;
+
+        }
+
+
+        /* =========================================
+           NAVBAR
+        ========================================= */
+
+        .navbar {
+
+            height: 70px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #071a33,
+                    #0b3e73
+                );
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 40px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0,0,0,0.12);
+
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            font-size: 20px;
+
+            font-weight: 800;
+
+        }
+
+
+        .brand-icon {
+
+            width: 38px;
+
+            height: 38px;
+
+            border-radius: 10px;
+
+            background:
+                rgba(255,255,255,0.10);
+
+            display: grid;
+
+            place-items: center;
+
+        }
+
+
+        .brand-icon i {
+
+            color: #4d9aff;
+
+        }
+
+
+        .brand span {
+
+            color: #4d9aff;
+
+        }
+
+
+        .logout {
+
+            border: none;
+
+            background: #ef4444;
+
+            color: white;
+
+            padding: 10px 18px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-family: inherit;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            transition: 0.2s;
+
+        }
+
+
+        .logout:hover {
+
+            background: #dc2626;
+
+            transform:
+                translateY(-1px);
+
+        }
+
+
+        /* =========================================
+           MAIN CONTAINER
+        ========================================= */
+
+        .container {
+
+            width: min(1200px, 100%);
+
+            margin: 35px auto;
+
+            padding: 0 25px;
+
+        }
+
+
+        /* =========================================
+           WELCOME
+        ========================================= */
+
+        .welcome {
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .welcome h1 {
+
+            margin: 0 0 8px;
+
+            font-size: 28px;
+
+            letter-spacing: -0.5px;
+
+        }
+
+
+        .welcome h1 span {
+
+            color: #0866ff;
+
+        }
+
+
+        .welcome p {
+
+            margin: 0;
+
+            color: #778196;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =========================================
+           ACCOUNT CARDS
+        ========================================= */
+
+        .cards {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .card {
+
+            background: white;
+
+            border-radius: 15px;
+
+            padding: 25px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(0,0,0,0.06);
+
+        }
+
+
+        .card-title {
+
+            color: #7a8597;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .balance {
+
+            font-size: 28px;
+
+            font-weight: 800;
+
+            color: #0866ff;
+
+        }
+
+
+        .account-number {
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            color: #172033;
+
+        }
+
+
+        /* =========================================
+           PROFILE
+        ========================================= */
+
+        .profile {
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .profile h2 {
+
+            margin:
+                0 0 20px;
+
+            font-size: 20px;
+
+        }
+
+
+        .profile-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+
+        }
+
+
+        .profile-item {
+
+            background: #f7f9fc;
+
+            padding: 16px;
+
+            border-radius: 10px;
+
+        }
+
+
+        .profile-item small {
+
+            color: #8a94a6;
+
+            display: block;
+
+            margin-bottom: 6px;
+
+            font-size: 11px;
+
+        }
+
+
+        .profile-item strong {
+
+            font-size: 14px;
+
+            word-break: break-word;
+
+        }
+
+
+        /* =========================================
+           ACTIONS
+        ========================================= */
+
+        .actions {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .action-button {
+
+            border: none;
+
+            padding: 16px;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0866ff,
+                    #0754d6
+                );
+
+            color: white;
+
+            font-family: inherit;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+            box-shadow:
+                0 7px 18px
+                rgba(8,102,255,0.15);
+
+        }
+
+
+        .action-button:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 10px 22px
+                rgba(8,102,255,0.22);
+
+        }
+
+
+        .action-button i {
+
+            margin-right: 7px;
+
+        }
+
+
+        /* =========================================
+           ML CARD
+        ========================================= */
+
+        .ml-card {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #071a33,
+                    #0b3e73
+                );
+
+            color: white;
+
+            border-radius: 18px;
+
+            padding: 30px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 15px 35px
+                rgba(7,26,51,0.20);
+
+        }
+
+
+        .ml-header {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 15px;
+
+        }
+
+
+        .ml-icon {
+
+            width: 45px;
+
+            height: 45px;
+
+            flex-shrink: 0;
+
+            border-radius: 12px;
+
+            background:
+                rgba(255,255,255,0.10);
+
+            display: grid;
+
+            place-items: center;
+
+            color: #4d9aff;
+
+            font-size: 20px;
+
+        }
+
+
+        .ml-card h2 {
+
+            margin: 0 0 7px;
+
+            font-size: 21px;
+
+        }
+
+
+        .ml-card p {
+
+            color: #b8c9dd;
+
+            margin: 0;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+        }
+
+
+        .ml-inputs {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            gap: 12px;
+
+            margin: 25px 0 18px;
+
+        }
+
+
+        .ml-input-group {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 6px;
+
+        }
+
+
+        .ml-input-group label {
+
+            color: #b8c9dd;
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+        }
+
+
+        .ml-inputs input {
+
+            width: 100%;
+
+            height: 45px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.10);
+
+            border-radius: 8px;
+
+            padding: 0 12px;
+
+            outline: none;
+
+            font-family: inherit;
+
+            font-size: 12px;
+
+            background: white;
+
+            color: #172033;
+
+        }
+
+
+        .ml-inputs input:focus {
+
+            border-color: #4d9aff;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(77,154,255,0.15);
+
+        }
+
+
+        .ml-button {
+
+            background: #4d9aff;
+
+            color: white;
+
+            border: none;
+
+            padding: 13px 20px;
+
+            border-radius: 8px;
+
+            font-family: inherit;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+
+        .ml-button:hover {
+
+            background: #3488f5;
+
+            transform:
+                translateY(-1px);
+
+        }
+
+
+        .ml-button:disabled {
+
+            opacity: 0.6;
+
+            cursor: not-allowed;
+
+        }
+
+
+        #mlResult {
+
+            margin-top: 20px;
+
+            padding: 15px;
+
+            border-radius: 10px;
+
+            background:
+                rgba(255,255,255,0.08);
+
+            font-size: 18px;
+
+            font-weight: 800;
+
+            display: none;
+
+        }
+
+
+        #mlResult.show {
+
+            display: block;
+
+        }
+
+
+        .ml-result-success {
+
+            color: #6ee7b7;
+
+        }
+
+
+        .ml-result-error {
+
+            color: #fca5a5;
+
+        }
+
+
+        /* =========================================
+           TRANSACTIONS
+        ========================================= */
+
+        .transactions {
+
+            background: white;
+
+            border-radius: 15px;
+
+            padding: 25px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(0,0,0,0.06);
+
+        }
+
+
+        .transactions-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .transactions h2 {
+
+            margin: 0;
+
+            font-size: 20px;
+
+        }
+
+
+        .refresh-button {
+
+            border: none;
+
+            background: #edf5ff;
+
+            color: #0866ff;
+
+            padding: 8px 12px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            font-family: inherit;
+
+            font-weight: 700;
+
+            font-size: 11px;
+
+        }
+
+
+        .refresh-button:hover {
+
+            background: #dbeafe;
+
+        }
+
+
+        .transaction-item {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            padding: 17px 0;
+
+            border-bottom:
+                1px solid #edf0f4;
+
+        }
+
+
+        .transaction-item:last-child {
+
+            border-bottom: none;
+
+        }
+
+
+        .transaction-icon {
+
+            width: 42px;
+
+            height: 42px;
+
+            flex-shrink: 0;
+
+            border-radius: 10px;
+
+            background: #edf5ff;
+
+            color: #0866ff;
+
+            display: grid;
+
+            place-items: center;
+
+        }
+
+
+        .transaction-info {
+
+            flex: 1;
+
+        }
+
+
+        .transaction-info h3 {
+
+            margin:
+                0 0 5px;
+
+            font-size: 14px;
+
+        }
+
+
+        .transaction-info p {
+
+            margin:
+                0 0 3px;
+
+            color: #8993a4;
+
+            font-size: 11px;
+
+        }
+
+
+        .transaction-info small {
+
+            color: #a0a8b5;
+
+            font-size: 10px;
+
+        }
+
+
+        .transaction-amount {
+
+            text-align: right;
+
+        }
+
+
+        .transaction-amount strong {
+
+            display: block;
+
+            font-size: 14px;
+
+        }
+
+
+        .transaction-amount small {
+
+            display: block;
+
+            margin-top: 4px;
+
+            color: #8993a4;
+
+            font-size: 9px;
+
+        }
+
+
+        .positive {
+
+            color: #059669;
+
+        }
+
+
+        .negative {
+
+            color: #dc2626;
+
+        }
+
+
+        /* =========================================
+           EMPTY TRANSACTIONS
+        ========================================= */
+
+        .empty-transactions {
+
+            text-align: center;
+
+            padding: 45px 20px;
+
+            color: #8993a4;
+
+        }
+
+
+        .empty-transactions .empty-icon {
+
+            font-size: 35px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .empty-transactions h3 {
+
+            margin:
+                0 0 7px;
+
+            color: #344054;
+
+            font-size: 16px;
+
+        }
+
+
+        .empty-transactions p {
+
+            margin: 0;
+
+            font-size: 12px;
+
+        }
+
+
+        /* =========================================
+           LOADING
+        ========================================= */
+
+        .loading {
+
+            text-align: center;
+
+            padding: 30px;
+
+            color: #8993a4;
+
+            font-size: 13px;
+
+        }
+
+
+        .spinner {
+
+            width: 22px;
+
+            height: 22px;
+
+            border:
+                3px solid #e5e7eb;
+
+            border-top-color: #0866ff;
+
+            border-radius: 50%;
+
+            animation:
+                spin 0.7s linear infinite;
+
+            margin: 0 auto 10px;
+
+        }
+
+
+        @keyframes spin {
+
+            to {
+
+                transform:
+                    rotate(360deg);
+
+            }
+
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 950px) {
+
+            .cards {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .ml-inputs {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .navbar {
+
+                padding: 0 15px;
+
+            }
+
+
+            .container {
+
+                margin: 25px auto;
+
+                padding: 0 15px;
+
+            }
+
+
+            .cards,
+            .profile-grid,
+            .actions {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .ml-inputs {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .welcome h1 {
+
+                font-size: 24px;
+
+            }
+
+
+            .ml-card {
+
+                padding: 22px;
+
+            }
+
+
+            .transaction-item {
+
+                align-items: flex-start;
+
+            }
+
+
+            .transaction-amount {
+
+                min-width: 90px;
+
+            }
+
+        }
+
+
+        @media (max-width: 450px) {
+
+            .brand {
+
+                font-size: 17px;
+
+            }
+
+
+            .logout {
+
+                padding: 8px 12px;
+
+                font-size: 11px;
+
+            }
+
+
+            .logout i {
+
+                margin-right: 3px;
+
+            }
+
+
+            .card {
+
+                padding: 20px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     NAVBAR
+========================================= -->
+
+<nav class="navbar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+
+            <i class="fa-solid fa-building-columns"></i>
+
+        </div>
+
+        Smart<span>Bank</span>
+
+    </div>
+
+
+    <button
+        class="logout"
+        onclick="logout()">
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        Logout
+
+    </button>
+
+</nav>
+
+
+
+<!-- =========================================
+     MAIN
+========================================= -->
+
+<div class="container">
+
+
+    <!-- WELCOME -->
+
+    <div class="welcome">
+
+        <h1>
+
+            Welcome,
+
+            <span id="welcomeName">
+                Customer
+            </span>
+
+        </h1>
+
+        <p>
+            Here's your SmartBank account summary.
+        </p>
+
+    </div>
+
+
+
+    <!-- =========================================
+         ACCOUNT SUMMARY
+    ========================================== -->
+
+    <div class="cards">
+
+
+        <!-- BALANCE -->
+
+        <div class="card">
+
+            <div class="card-title">
+
+                <i class="fa-solid fa-wallet"></i>
+
+                Available Balance
+
+            </div>
+
+            <div
+                class="balance"
+                id="balance">
+
+                ₹0.00
+
+            </div>
+
+        </div>
+
+
+        <!-- ACCOUNT NUMBER -->
+
+        <div class="card">
+
+            <div class="card-title">
+
+                <i class="fa-solid fa-credit-card"></i>
+
+                Account Number
+
+            </div>
+
+            <div
+                class="account-number"
+                id="accountNumber">
+
+                N/A
+
+            </div>
+
+        </div>
+
+
+        <!-- CUSTOMER ID -->
+
+        <div class="card">
+
+            <div class="card-title">
+
+                <i class="fa-solid fa-user"></i>
+
+                Customer ID
+
+            </div>
+
+            <div
+                class="account-number"
+                id="customerIdDisplay">
+
+                N/A
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================================
+         PROFILE
+    ========================================== -->
+
+    <div class="card profile">
+
+        <h2>
+
+            <i class="fa-solid fa-user-circle"></i>
+
+            Account Information
+
+        </h2>
+
+
+        <div class="profile-grid">
+
+
+            <div class="profile-item">
+
+                <small>
+                    Full Name
+                </small>
+
+                <strong id="profileName">
+                    N/A
+                </strong>
+
+            </div>
+
+
+            <div class="profile-item">
+
+                <small>
+                    Email Address
+                </small>
+
+                <strong id="profileEmail">
+                    N/A
+                </strong>
+
+            </div>
+
+
+            <div class="profile-item">
+
+                <small>
+                    Phone Number
+                </small>
+
+                <strong id="profilePhone">
+                    N/A
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         BANKING ACTIONS
+    ========================================== -->
+
+    <div class="actions">
+
+
+        <button
+            class="action-button"
+            onclick="depositMoney()">
+
+            <i class="fa-solid fa-arrow-down"></i>
+
+            Deposit Money
+
+        </button>
+
+
+        <button
+            class="action-button"
+            onclick="withdrawMoney()">
+
+            <i class="fa-solid fa-arrow-up"></i>
+
+            Withdraw Money
+
+        </button>
+
+
+        <button
+            class="action-button"
+            onclick="transferMoney()">
+
+            <i class="fa-solid fa-money-bill-transfer"></i>
+
+            Transfer Money
+
+        </button>
+
+
+    </div>
+
+
+
+    <!-- =========================================
+         MACHINE LEARNING
+    ========================================== -->
+
+    <div class="ml-card">
+
+
+        <div class="ml-header">
+
+            <div class="ml-icon">
+
+                <i class="fa-solid fa-brain"></i>
+
+            </div>
+
+
+            <div>
+
+                <h2>
+                    SmartBank AI Prediction
+                </h2>
+
+                <p>
+                    Use Machine Learning to predict
+                    your future account balance based
+                    on your banking activity.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="ml-inputs">
+
+
+            <div class="ml-input-group">
+
+                <label>
+                    Current Balance
+                </label>
+
+                <input
+                    type="number"
+                    id="mlBalance"
+                    placeholder="12000"
+                    min="0">
+
+            </div>
+
+
+            <div class="ml-input-group">
+
+                <label>
+                    Transactions
+                </label>
+
+                <input
+                    type="number"
+                    id="mlTransactions"
+                    placeholder="8"
+                    min="0">
+
+            </div>
+
+
+            <div class="ml-input-group">
+
+                <label>
+                    Deposits
+                </label>
+
+                <input
+                    type="number"
+                    id="mlDeposits"
+                    placeholder="3"
+                    min="0">
+
+            </div>
+
+
+            <div class="ml-input-group">
+
+                <label>
+                    Withdrawals
+                </label>
+
+                <input
+                    type="number"
+                    id="mlWithdrawals"
+                    placeholder="2"
+                    min="0">
+
+            </div>
+
+
+            <div class="ml-input-group">
+
+                <label>
+                    Monthly Income
+                </label>
+
+                <input
+                    type="number"
+                    id="mlIncome"
+                    placeholder="15000"
+                    min="0">
+
+            </div>
+
+
+        </div>
+
+
+
+        <button
+            class="ml-button"
+            id="mlButton"
+            onclick="predictFutureBalance()">
+
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+            Predict Future Balance
+
+        </button>
+
+
+
+        <div id="mlResult"></div>
+
+
+    </div>
+
+
+
+    <!-- =========================================
+         TRANSACTIONS
+    ========================================== -->
+
+    <div class="transactions">
+
+
+        <div class="transactions-header">
+
+            <h2>
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                Recent Transactions
+
+            </h2>
+
+
+            <button
+                class="refresh-button"
+                onclick="refreshCustomer()">
+
+                <i class="fa-solid fa-rotate"></i>
+
+                Refresh
+
+            </button>
+
+        </div>
+
+
+        <div id="transactionList">
+
+            <div class="loading">
+
+                <div class="spinner"></div>
+
+                Loading transactions...
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script src="customer-dashboard.js"></script>
+
+
+</body>
+
+</html>

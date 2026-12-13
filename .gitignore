@@ -1,0 +1,10 @@
+*.class
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.idea/
+.vscode/
+target/
+node_modules/

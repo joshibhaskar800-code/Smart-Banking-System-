@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SmartBank | Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background: #f4f7fb;
+
+            color: #071a33;
+
+        }
+
+
+        .header {
+
+            background: #071a33;
+
+            color: white;
+
+            padding: 18px 35px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+        }
+
+
+        .header h2 {
+
+            margin: 0;
+
+        }
+
+
+        .header span {
+
+            color: #4da3ff;
+
+        }
+
+
+        .logout {
+
+            background: #ef4444;
+
+            color: white;
+
+            border: none;
+
+            padding: 10px 16px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+        }
+
+
+        .container {
+
+            max-width: 1200px;
+
+            margin: auto;
+
+            padding: 30px 20px;
+
+        }
+
+
+        .welcome {
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .welcome h1 {
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .welcome p {
+
+            color: #777;
+
+        }
+
+
+        .cards {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+
+        }
+
+
+        .card {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0,0,0,.07);
+
+        }
+
+
+        .card i {
+
+            font-size: 25px;
+
+            color: #0866ff;
+
+        }
+
+
+        .card h3 {
+
+            color: #777;
+
+            font-size: 14px;
+
+        }
+
+
+        .card h2 {
+
+            font-size: 30px;
+
+        }
+
+
+        .section {
+
+            margin-top: 25px;
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0,0,0,.07);
+
+        }
+
+
+        .section h2 {
+
+            margin-top: 0;
+
+        }
+
+
+        .info {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 15px;
+
+        }
+
+
+        .info-box {
+
+            background: #f5f7fa;
+
+            padding: 18px;
+
+            border-radius: 8px;
+
+        }
+
+
+        .info-box small {
+
+            color: #777;
+
+            display: block;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .status {
+
+            padding: 15px;
+
+            background: #ecfdf3;
+
+            color: #059669;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+        }
+
+
+        @media(max-width:700px) {
+
+            .cards {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .info {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header class="header">
+
+    <h2>
+        Smart<span>Bank</span> Admin
+    </h2>
+
+
+    <button
+        class="logout"
+        onclick="logout()">
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        Logout
+
+    </button>
+
+</header>
+
+
+<main class="container">
+
+
+    <div class="welcome">
+
+        <h1>
+            Welcome, Admin 👋
+        </h1>
+
+        <p>
+            Manage your SmartBank system.
+        </p>
+
+    </div>
+
+
+    <!-- CARDS -->
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <i class="fa-solid fa-users"></i>
+
+            <h3>
+                Total Customers
+            </h3>
+
+            <h2 id="totalCustomers">
+                0
+            </h2>
+
+        </div>
+
+
+        <div class="card">
+
+            <i class="fa-solid fa-user-shield"></i>
+
+            <h3>
+                Admin ID
+            </h3>
+
+            <h2 id="adminId">
+                -
+            </h2>
+
+        </div>
+
+
+        <div class="card">
+
+            <i class="fa-solid fa-server"></i>
+
+            <h3>
+                Server Status
+            </h3>
+
+            <h2 id="serverStatus">
+                Checking...
+            </h2>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ADMIN INFORMATION -->
+
+    <div class="section">
+
+        <h2>
+            <i class="fa-solid fa-user-shield"></i>
+            Admin Information
+        </h2>
+
+
+        <div class="info">
+
+
+            <div class="info-box">
+
+                <small>
+                    Username
+                </small>
+
+                <strong id="adminUsername">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <small>
+                    Admin ID
+                </small>
+
+                <strong id="adminIdInfo">
+                    -
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- SYSTEM -->
+
+    <div class="section">
+
+        <h2>
+            System Status
+        </h2>
+
+        <div
+            id="statusMessage"
+            class="status">
+
+            Checking server...
+
+        </div>
+
+    </div>
+
+
+</main>
+
+
+<script src="admin-dashboard.js"></script>
+
+</body>
+
+</html>
